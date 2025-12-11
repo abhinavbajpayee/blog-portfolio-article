@@ -1,0 +1,468 @@
+/* =========================================================
+   index.css — Full UI: Light + Dark themes + All interactive
+   Features: dropdown, search-expand, masonry, chips, toast,
+   scroll-top, reading-progress, page transitions, parallax hero
+   ========================================================= */
+
+/* -----------------------
+   THEME VARIABLES
+   ----------------------- */
+:root{
+  --radius:16px;
+  --max-w:1200px;
+  /* newfile */
+  /* Light theme colors */
+  --light-bg: #f6f7fb;
+  --light-surface:#ffffff;
+  --light-muted:#6b7280;
+  --light-text:#111827;
+  --light-accent-1: linear-gradient(135deg,#d8c7ff,#ffd6e8);
+  --light-accent-2: linear-gradient(135deg,#ffe5f1,#e5e7ff);
+  --light-glass: rgba(255,255,255,0.7);
+  --light-card-shadow: 0 18px 50px rgba(14,18,30,0.06);
+
+  /* Dark theme colors */
+  --dark-bg: #071025;
+  --dark-surface:#0e1721;
+  --dark-muted:#9aa3ad;
+  --dark-text:#e6eef5;
+  --dark-accent-1: linear-gradient(135deg,#4f46e5,#7c3aed);
+  --dark-accent-2: linear-gradient(135deg,#7c3aed,#a78bfa);
+  --dark-glass: rgba(255,255,255,0.03);
+  --dark-card-shadow: 0 18px 50px rgba(2,6,23,0.6);
+
+  /* common */
+  --radius-lg: 24px;
+  --muted: var(--light-muted);
+  --accent-color: #7a5cff;
+  --transition: 220ms cubic-bezier(.2,.9,.25,1);
+}
+
+/* -----------------------
+   THEME SWITCH (body.light / body.dark)
+   ----------------------- */
+body.light{
+
+  background:  #f4f5f7 ;
+  color: var(--light-text);
+  --bg: var(--light-bg);
+  --surface: var(--light-surface);
+  --muted: var(--light-muted);
+  --text: var(--light-text);
+  --accent-1: var(--light-accent-1);
+  --accent-2: var(--light-accent-2);
+  --glass: var(--light-glass);
+  --card-shadow: var(--light-card-shadow);
+}
+.btn.primary {
+  background: var(--accent-color);
+  color: white;
+  padding: 10px 18px;
+  border-radius: 8px;
+  transition: 0.2s;
+}
+
+.btn.primary:hover {
+  opacity: 0.85;
+}
+
+body.dark{
+  background: radial-gradient(1200px 600px at 10% 10%, rgba(27,40,70,0.12), transparent),
+              radial-gradient(900px 450px at 95% 90%, rgba(76,43,109,0.06), transparent),
+              var(--dark-bg);
+  color: var(--dark-text);
+  --bg: var(--dark-bg);
+  --surface: var(--dark-surface);
+  --muted: var(--dark-muted);
+  --text: var(--dark-text);
+  --accent-1: var(--dark-accent-1);
+  --accent-2: var(--dark-accent-2);
+  --glass: var(--dark-glass);
+  --card-shadow: var(--dark-card-shadow);
+}
+
+/* -----------------------
+   GLOBAL & LAYOUT
+   ----------------------- */
+*{box-sizing:border-box}
+html,body,#root{height:100%}
+body{
+  margin:0;
+  font-family:Inter, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+  -webkit-font-smoothing:antialiased;
+  -moz-osx-font-smoothing:grayscale;
+  background-repeat:no-repeat;
+  transition: background var(--transition), color var(--transition);
+  line-height:1.6;
+}
+
+.container{
+  max-width: var(--max-w);
+  margin: 0 auto;
+  padding: 22px;
+}
+
+/* small utilities */
+.muted{color:var(--muted)}
+.small{font-size:13px;color:var(--muted)}
+.center{text-align:center}
+
+/* -----------------------
+   PAGE TRANSITION + FADE
+   ----------------------- */
+.page-fade{
+  animation: pageFadeIn 300ms ease forwards;
+}
+@keyframes pageFadeIn {
+  from { opacity: 0; transform: translateY(6px) }
+  to { opacity:1; transform: translateY(0) }
+}
+
+/* -----------------------
+   NAVBAR + DROPDOWN
+   ----------------------- */
+.nav{
+  position: sticky;
+  top:0;
+  z-index:120;
+  background: linear-gradient(180deg, rgba(255,255,255,0.6), rgba(255,255,255,0.35));
+  border-bottom: 1px solid rgba(0,0,0,0.04);
+}
+body.dark .nav{
+  background: linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));
+  border-bottom: 1px solid rgba(255,255,255,0.03);
+}
+.nav-inner{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:16px;
+  max-width:var(--max-w);
+  margin:0 auto;
+  padding:14px 20px;
+}
+.brand{
+  font-weight:800;
+  letter-spacing:0.4px;
+  font-size:20px;
+  text-transform:uppercase;
+  cursor:pointer;
+  background: #111 ;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+body.dark .brand {
+  color: #e8d5ff !important; /* Soft pastel */
+  text-shadow: 0 0 0px rgba(200, 150, 255, 0.6);
+}
+.nav-links{
+  display:flex;
+  align-items:center;
+  gap:10px;
+}
+.nav-links a{
+  color:var(--muted);
+  padding:8px 10px;
+  border-radius:10px;
+  font-weight:600;
+  transition: all var(--transition);
+}
+.nav-links a:hover{ color: var(--text); transform: translateY(-2px); }
+.nav-links a.active{ color: var(--accent-color); outline: 2px solid transparent; }
+
+/* DROPDOWN */
+.dropdown{ position:relative; display:inline-block; }
+.dropdown-btn{ cursor:pointer; display:inline-flex; gap:8px; align-items:center; padding:8px 10px; border-radius:10px; color:var(--muted); transition: all var(--transition)}
+.dropdown-menu{
+  position:absolute;
+  right:0;
+  top:calc(100% + 10px);
+  min-width:200px;
+  background:var(--surface);
+  border-radius:12px;
+  box-shadow:var(--card-shadow);
+  overflow:hidden;
+  padding:8px;
+  transform-origin: top right;
+  animation: dropdownIn 190ms cubic-bezier(.2,.9,.25,1);
+}
+.dropdown-menu a{ display:block; padding:10px 12px; color:var(--text); border-radius:8px; text-decoration:none}
+.dropdown-menu a:hover{ background: linear-gradient(90deg, rgba(122,92,255,0.06), rgba(139,92,246,0.04)); transform:translateY(-2px) }
+
+@keyframes dropdownIn { from { opacity:0; transform:scale(.98) translateY(-4px) } to { opacity:1; transform:scale(1) translateY(0) } }
+
+/* -----------------------
+   HERO — parallax-ready
+   ----------------------- */
+.hero{
+  margin: 20px 0 32px;
+  border-radius: 22px;
+  overflow:hidden;
+  position:relative;
+  padding: 44px;
+  background: linear-gradient(135deg, rgba(255,255,255,0.9), rgba(255,255,255,0.85));
+  box-shadow: var(--card-shadow);
+}
+body.dark .hero{
+  background: linear-gradient(135deg, rgba(8,13,22,0.65), rgba(7,10,18,0.5));
+  border: 1px solid rgba(255,255,255,0.02);
+}
+
+/* Parallax visual layer — use JS to update transformY for parallax or CSS background-attachment workaround */
+.hero-bg{
+  position:absolute; inset:0; z-index:0; opacity:0.12; pointer-events:none; background-position:center; background-size:cover; filter:blur(12px) saturate(1.05);
+}
+
+/* content */
+.hero-inner{ position:relative; z-index:2; display:flex; gap:24px; align-items:center; justify-content:space-between; flex-wrap:wrap; }
+.hero-left{max-width:720px}
+.hero h1{ font-size:44px; line-height:1.03; margin:0 0 8px; color:var(--text) }
+.hero p{ margin:0; color:var(--muted) }
+
+/* hero CTA */
+.hero-cta{ margin-top:18px; display:flex; gap:12px; align-items:center; flex-wrap:wrap }
+
+/* Animated hero floating visual */
+.hero-visual{ width:220px; height:150px; border-radius:14px; background:var(--glass); display:flex; align-items:center; justify-content:center; box-shadow:var(--card-shadow); transform: translateY(0); transition: transform 500ms cubic-bezier(.2,.9,.25,1) }
+.hero-visual:hover{ transform: translateY(-10px) }
+
+/* -----------------------
+   SEARCH — expanding animated
+   ----------------------- */
+.search-wrap{ display:flex; align-items:center; gap:8px; position:relative; }
+.search-input{
+  width:36px; transition: width 240ms cubic-bezier(.2,.9,.25,1), padding 200ms, background 200ms;
+  padding:8px; border-radius:10px; border:1px solid rgba(0,0,0,0.06); background: rgba(255,255,255,0.9); color:var(--text);
+}
+body.dark .search-input{ background: rgba(255,255,255,0.03); border:1px solid rgba(255,255,255,0.04); color:var(--text) }
+.search-input.expanded{ width:260px; padding-left:12px; }
+
+/* search icon behavior */
+.search-icon{ cursor:pointer; display:inline-flex; align-items:center; justify-content:center }
+
+/* -----------------------
+   FILTER CHIPS
+   ----------------------- */
+.chips{ display:flex; gap:10px; flex-wrap:wrap; margin:12px 0 18px }
+.chip{
+  padding:8px 12px; border-radius:999px; cursor:pointer; background: linear-gradient(90deg, rgba(0,0,0,0.02), rgba(0,0,0,0.01));
+  color:var(--muted); font-weight:600; transition: all var(--transition);
+}
+.chip:hover{ transform:translateY(-4px) }
+.chip.active{ color:var(--text); box-shadow: var(--card-shadow); background: linear-gradient(90deg, rgba(122,92,255,0.12), rgba(139,92,246,0.06)) }
+
+/* -----------------------
+   MASONRY GRID (animated shuffle)
+   ----------------------- */
+/* We'll use CSS columns for masonry-like layout; animations handled in JS class changes (.shuffle) */
+.grid{ column-gap:20px; column-fill:balance; }
+@media (min-width:1100px){ .grid{ column-count:3 } }
+@media (max-width:1099px){ .grid{ column-count:2 } }
+@media (max-width:700px){ .grid{ column-count:1 } }
+
+.card{
+  display:inline-block; width:100%; margin:0 0 20px; border-radius: var(--radius); overflow:hidden;
+  background: var(--surface); box-shadow: var(--card-shadow); transition: transform 260ms cubic-bezier(.2,.9,.25,1), box-shadow 260ms;
+  border: 1px solid rgba(0,0,0,0.03);
+}
+body.dark .card{ border:1px solid rgba(255,255,255,0.03) }
+
+.card:hover{ transform: translateY(-8px); box-shadow: 0 30px 60px rgba(0,0,0,0.12) }
+
+/* media + body for cover */
+.card-media{ height:220px; background-size:cover; background-position:center; filter:contrast(1.03) saturate(1.02) }
+.card-body{ padding:16px; }
+.card .meta{ display:flex; justify-content:space-between; align-items:center; gap:10px; }
+.tag{ font-weight:700; padding:6px 10px; border-radius:999px; font-size:13px; color:var(--text); background: linear-gradient(90deg, rgba(122,92,255,0.15), rgba(139,92,246,0.09)) }
+
+/* subtle enter animation (used when masonry shuffles) */
+.card.enter{ transform: translateY(10px) scale(.99); opacity:0; animation: cardEnter 360ms cubic-bezier(.2,.9,.25,1) forwards; }
+@keyframes cardEnter{ to { transform:none; opacity:1 } }
+
+/* -----------------------
+   STICKY SIDEBAR (desktop)
+   ----------------------- */
+.sidebar{ position:sticky; top:96px; align-self:flex-start; width:280px; }
+@media (max-width:1000px){ .sidebar{ position:static; width:100% } }
+
+/* -----------------------
+   ARTICLE DETAIL / READING PROGRESS
+   ----------------------- */
+.article-detail{ max-width:880px; margin:0 auto; padding:24px 0 }
+.detail-banner{ width:100%; height:360px; object-fit:cover; border-radius:14px; margin-bottom:14px; }
+.article-meta{ color:var(--muted); margin-bottom:12px }
+
+/* Reading progress bar (top fixed subtle) */
+.reading-progress{
+  position:fixed; left:0; top:0; height:4px; width:0%;
+  background: linear-gradient(90deg, rgba(122,92,255,1), rgba(139,92,246,1));
+  z-index:9999; transition: width 120ms linear;
+}
+
+/* -----------------------
+   SCROLL TO TOP BUTTON
+   ----------------------- */
+.scroll-top-btn{
+  position:fixed; right:20px; bottom:30px; z-index:999; width:48px; height:48px; border-radius:50%;
+  display:flex; align-items:center; justify-content:center; cursor:pointer; border:none;
+  background: linear-gradient(90deg, rgba(122,92,255,1), rgba(139,92,246,1));
+  color:white; box-shadow: 0 12px 30px rgba(28,30,70,0.18); transform-origin:center; transition: transform var(--transition), opacity var(--transition);
+}
+.scroll-top-btn:hover{ transform: translateY(-6px) }
+
+/* -----------------------
+   TOAST NOTIFICATION
+   ----------------------- */
+.toast{
+  position: fixed; right:20px; bottom:90px; z-index:9999; min-width:260px; max-width:380px;
+  background: var(--surface); color:var(--text); padding:12px 16px; border-radius:12px; box-shadow:var(--card-shadow);
+  display:flex; gap:12px; align-items:flex-start; transform-origin:right bottom; opacity:0; pointer-events:none;
+  transition: transform 240ms cubic-bezier(.2,.9,.25,1), opacity 220ms;
+}
+.toast.show{ opacity:1; pointer-events:auto; transform: translateY(-6px) }
+
+/* toast small styles */
+.toast .title{ font-weight:700; margin-bottom:4px }
+.toast .body{ color:var(--muted); font-size:14px }
+
+/* -----------------------
+   FLOATING TAGS & AESTHETIC TAGS
+   ----------------------- */
+.floating-tags{ display:flex; gap:10px; flex-wrap:wrap; margin-top:12px }
+.floating-tags .tag-pill{ padding:8px 12px; background: linear-gradient(90deg, rgba(122,92,255,0.12), rgba(139,92,246,0.06)); border-radius:999px; color:var(--text); font-weight:600; font-size:13px; transition: transform var(--transition) }
+.floating-tags .tag-pill:hover{ transform: translateY(-6px) }
+
+/* -----------------------
+   VIEW COUNTER & ACTIONS
+   ----------------------- */
+.article-actions{ display:flex; gap:10px; align-items:center; margin-top:12px }
+.view-counter{ display:inline-flex; gap:8px; align-items:center; color:var(--muted); font-weight:600; font-size:13px }
+
+/* -----------------------
+   FOOTER — glass float
+   ----------------------- */
+.footer{
+  margin-top:48px; padding:24px 0;
+  background: var(--glass); backdrop-filter: blur(10px); border-radius:12px;
+  border: 1px solid rgba(0,0,0,0.03);
+}
+body.dark .footer{ border: 1px solid rgba(255,255,255,0.03) }
+
+/* -----------------------
+   ANIMATIONS & MICRO-INTERACTIONS
+   ----------------------- */
+a{ color:inherit; text-decoration:none }
+button{ font-family:inherit }
+
+/* small util echoes */
+.kicker{ font-size:12px; color:var(--muted); text-transform:uppercase; letter-spacing:1px }
+
+/* -----------------------
+   RESPONSIVE: MOBILE-FIRST
+   ----------------------- */
+@media (max-width:900px){
+  .nav-inner{ padding:12px }
+  .hero{ padding:28px; border-radius:18px }
+  .hero h1{ font-size:28px }
+  .hero-visual{ display:none }
+  .grid{ column-count:1 }
+  .container{ padding:14px }
+  .sidebar{ display:none }
+  .card-media{ height:200px }
+  .detail-banner{ height:240px }
+}
+/* FIXED NAVBAR BUTTON STYLING */
+.dark-toggle,
+.search-icon {
+  background: var(--surface);
+  border: 1px solid rgba(255,255,255,0.08);
+  width: 40px;
+  height: 40px;
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  font-size: 18px;
+  transition: all var(--transition);
+}
+
+.dark-toggle:hover,
+.search-icon:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 8px 20px rgba(122,92,255,0.3);
+}
+
+/* when search expands, hide ugly white background */
+.search-input {
+  background: var(--surface);
+  height: 40px;
+}
+
+/* -----------------------
+   MISC: accessibility focus
+   ----------------------- */
+a:focus, button:focus, input:focus{ outline: 3px solid rgba(122,92,255,0.12); outline-offset:3px }
+/* CONTACT PAGE FIX */
+.contact-form {
+  max-width: 600px;
+  margin: 30px auto;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.contact-form input,
+.contact-form textarea {
+  width: 100%;
+  padding: 14px 16px;
+  border-radius: 12px;
+  border: 1px solid rgba(255,255,255,0.1);
+  background: var(--surface);
+  color: var(--text);
+  font-size: 15px;
+  transition: all 0.2s ease;
+}
+
+.contact-form input:focus,
+.contact-form textarea:focus {
+  border-color: var(--accent-color);
+  box-shadow: 0 0 0 3px rgba(122,92,255,0.2);
+}
+
+.contact-form textarea {
+  min-height: 150px;
+  resize: vertical;
+}
+
+.contact-btn {
+  padding: 14px 20px;
+  border: none;
+  border-radius: 12px;
+  background: linear-gradient(90deg, #7a5cff, #9d7bff);
+  color: white;
+  font-weight: 600;
+  font-size: 15px;
+  cursor: pointer;
+  transition: all 0.25s ease;
+}
+
+.contact-btn:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 10px 25px rgba(122,92,255,0.4);
+}
+
+/* -----------------------
+   NOTES & PLACEHOLDERS
+   ----------------------- */
+/* - Masonry shuffle: add/remove "enter" class to cards in JS to animate.
+   - Search expanding: toggle class 'expanded' on .search-input when focused/activated.
+   - Toast: add class 'show' to .toast to display.
+   - Reading progress: update .reading-progress width with JS on scroll.
+   - Parallax: update .hero-bg transformY with window.scrollY * 0.2 in JS for subtle effect.
+   - Infinite scroll: load new cards, append with class 'enter' to animate in.
+   - Sticky sidebar: ensure layout uses CSS grid with .sidebar column for desktop.
+
+   The CSS above covers styling. JS will toggle classes and update dynamic widths/transforms.
+*/
+
